@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio | Đặng Hoàng Dương</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== THEME ===== */
+:root{
+  --bg:#f8fafc;
+  --text:#0f172a;
+  --sub:#64748b;
+  --card:#ffffff;
+  --border:#e2e8f0;
+  --accent:#2563eb;
+}
+
+[data-theme="dark"]{
+  --bg:#0b0f19;
+  --text:#f8fafc;
+  --sub:#94a3b8;
+  --card:#111827;
+  --border:#1f2937;
+  --accent:#60a5fa;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Inter,sans-serif;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* ===== BACKGROUND ===== */
+body::before{
+  content:"";
+  position:fixed;
+  width:600px;
+  height:600px;
+  background:var(--accent);
+  filter:blur(200px);
+  opacity:.12;
+  top:-200px;
+  right:-200px;
+  z-index:-1;
+}
+
+/* ===== NAV ===== */
+nav{
+  position:sticky;
+  top:0;
+  z-index:999;
+  background:var(--card);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(10px);
+}
+
+.nav{
+  width:min(1100px,92%);
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  padding:18px 0;
+  align-items:center;
+}
+
+button{
+  cursor:pointer;
+  border:1px solid var(--border);
+  background:var(--card);
+  padding:10px 14px;
+  border-radius:12px;
+  color:var(--text);
+}
+
+/* ===== SECTIONS ===== */
+section{
+  padding:80px 0;
+  width:min(1100px,92%);
+  margin:auto;
+}
+
+.box{
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:40px;
+  border-radius:24px;
+  box-shadow:0 20px 50px rgba(0,0,0,.06);
+}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+}
+
+.hero h1{
+  font-size:clamp(3rem,6vw,5rem);
+  line-height:1.05;
+}
+
+.hero p{
+  margin-top:20px;
+  color:var(--sub);
+  max-width:700px;
+  line-height:1.7;
+}
+
+.btns{
+  margin-top:30px;
+  display:flex;
+  gap:15px;
+}
+
+.btn{
+  padding:14px 22px;
+  border-radius:12px;
+  text-decoration:none;
+  font-weight:600;
+  transition:.3s;
+}
+
+.primary{
+  background:var(--accent);
+  color:white;
+}
+
+.secondary{
+  border:1px solid var(--border);
+  color:var(--text);
+}
+
+/* ===== GRID ===== */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:22px;
+  border-radius:18px;
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+}
+
+/* ===== SKILL BAR ===== */
+.skill{
+  margin-bottom:18px;
+}
+
+.bar{
+  height:10px;
+  background:var(--border);
+  border-radius:999px;
+}
+
+.fill{
+  height:100%;
+  width:0%;
+  background:var(--accent);
+  transition:1.2s;
+}
+
+/* ===== INTRO ===== */
+#intro{
+  position:fixed;
+  inset:0;
+  background:var(--bg);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+  animation:fadeOut 1s 2s forwards;
+}
+
+#intro h1{
+  color:var(--accent);
+}
+
+@keyframes fadeOut{
+  to{opacity:0; visibility:hidden;}
+}
+
+/* ===== REVEAL ===== */
+.reveal{
+  opacity:0;
+  transform:translateY(30px);
+  transition:1s;
+}
+
+.reveal.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+  <h1>Portfolio Loading...</h1>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav">
+    <b>Đặng Hoàng Dương</b>
+    <button id="theme">🌙</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="box reveal">
+
+    <h1>Front-End Developer</h1>
+
+    <p>
+      Tôi thiết kế và xây dựng website hiện đại, tối ưu UI/UX,
+      hiệu năng và trải nghiệm người dùng.
+    </p>
+
+    <div class="btns">
+      <a class="btn primary" href="#projects">Xem dự án</a>
+      <a class="btn secondary" href="#contact">Liên hệ</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section>
+  <div class="box reveal">
+    <h2>Giới thiệu</h2>
+    <p>
+      Tôi là Đặng Hoàng Dương, một sinh viên giàu nhiệt huyết với nền tảng tư duy logic vững chắc từ Toán học và niềm mê đam mê ngồi dành cho lập trình. Sở hữu kinh nghiệm thực chiến qua các dự án từ robot thông minh đến ứng dụng AI và phát triển Web, tôi luôn ưu tiên làm việc tối ưu hóa hiệu suất và giải quyết các vấn đề kỹ thuật bằng cách duy trì sáng tạo. Với tinh thần không ngừng học hỏi trách nhiệm cao trong công việc, tôi luôn sẵn sàng đón nhận các dự án công thức để tạo ra những giá trị công nghệ thiết thực.
+    </p>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section>
+  <div class="box reveal">
+    <h2>Năng lực</h2>
+
+    <div class="skill">
+      HTML
+      <div class="bar"><div class="fill" data="90"></div></div>
+    </div>
+
+    <div class="skill">
+      CSS
+      <div class="bar"><div class="fill" data="85"></div></div>
+    </div>
+
+    <div class="skill">
+      JavaScript
+      <div class="bar"><div class="fill" data="70"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="box reveal">
+
+    <h2>Dự án Tiêu </h2>
+
+    <div class="grid">
+
+      <div class="card">
+        Website kỹ năng<br>
+        <a href="https://hduong1506.github.io/thuy-t-tr-nh-t-m-hi-u-ngh-th-t-k-v-l-p-tr-nh-web1/">Xem</a>
+      </div>
+
+      <div class="card">
+        Danh thắng Tuyên Quang<br>
+        <a href="https://hduong1506.github.io/gioi-thieu-danh-thang-tuyen-quang/">Xem</a>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section>
+  <div class="box reveal">
+    <h2>Dịch vụ</h2>
+    <p>• Thiết kế website cá nhân</p>
+    <p>• Landing page sản phẩm</p>
+    <p>• Website doanh nghiệp</p>
+    <p>• Tối ưu UI/UX và hiệu suất</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="box reveal">
+    <h2>Liên hệ</h2>
+    <p>Email:hoagduogg@gmail.com</p>
+    <p>Facebook: <a href="https://www.facebook.com/hoaggduoggp" target="_blank">Facebook</a></p>
+    <p>GitHub: <a href="https://github.com/hduong1506" target="_blank">GitHub</a></p>
+  </div>
+</section>
+
+<script>
+
+/* INTRO */
+setTimeout(()=>{
+  document.getElementById("intro").style.display="none";
+},2000);
+
+/* DARK MODE */
+const btn=document.getElementById("theme");
+
+btn.onclick=()=>{
+  document.documentElement.toggleAttribute("data-theme");
+};
+
+/* SCROLL REVEAL */
+const obs=new IntersectionObserver(e=>{
+  e.forEach(i=>{
+    if(i.isIntersecting){
+      i.target.classList.add("show");
+
+      document.querySelectorAll(".fill").forEach(bar=>{
+        bar.style.width=bar.getAttribute("data")+"%";
+      });
+    }
+  });
+});
+
+document.querySelectorAll(".reveal").forEach(el=>{
+  obs.observe(el);
+});
+
+</script>
+
+</body>
+</html>
